@@ -1,0 +1,60 @@
+.circle {
+  position: absolute;
+  top: calc(50% - 265px);
+  left: calc(50% - 265px);
+  width: 530px;
+  height: 530px;
+  border-radius: 50%;
+  border: 1px solid rgba(#42567A, 0.2);
+  transition: transform 1s ease;
+
+  @media (max-width: 1023px) {
+    top: calc(50% - 160px);
+    left: calc(50% - 160px);
+    width: 320px;
+    height: 320px;
+  }
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #42567A;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: background 0.4s, width 0.4s, height 0.4s, transform 1s ease;
+  font-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #42567A;
+
+  &:hover,
+  &.active {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+    line-height: 30px;
+    background: #f4f5f9;
+    border-color: rgba(#303e58, 0.5);
+  }
+}
+.label {
+  position: absolute;
+  left: 76px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+  color: #42567A;
+
+  .dot.active & {
+    opacity: 1;
+    transition: opacity 0.5s 0.61s;
+  }
+}

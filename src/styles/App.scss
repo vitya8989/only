@@ -1,0 +1,40 @@
+body {
+  font-family: "PT Sans", sans-serif;
+  font-weight: 400;
+  background: #f4f5f9;
+  -webkit-tap-highlight-color: transparent;
+}
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-left: 160px;
+
+  @media (max-width: 1700px) {
+    padding: 0 40px;
+  }
+  @media (max-width: 1023px) {
+    padding: 0 20px;
+  }
+}
+.h2_title {
+  position: relative;
+  font-size: 56px;
+  line-height: 1.2;
+  color: #42567a;
+  font-weight: 700;
+
+  @media (max-width: 767px) {
+    font-size: 20px;
+  }
+  @media (min-width: 767.1px) {
+    &::before {
+      content: '';
+      position: absolute;
+      left: -80px;
+      top: 7px;
+      width: 5px;
+      height: calc(100% - 14px);
+      background: linear-gradient(to bottom, #3877EE, #EF5DA8);
+    }
+  }
+}
